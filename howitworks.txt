@@ -1,0 +1,8 @@
+Your WiFi billing system works by integrating MikroTik with FreeRADIUS to manage user authentication, authorization, and accounting. 
+When a user connects to the WiFi network, MikroTik redirects them to a captive portal where they enter a voucher or login credentials. 
+MikroTik, acting as a Network Access Server (NAS), forwards these credentials to FreeRADIUS over the RADIUS protocol (UDP port 1812). 
+FreeRADIUS then checks the credentials against a MySQL database to determine if the voucher or subscription is valid and active. 
+If valid, FreeRADIUS responds with an Access-Accept message that includes parameters such as session timeout, data limits, or bandwidth restrictions, 
+which MikroTik enforces using its Hotspot or PPP settings. Once access is granted, MikroTik begins accounting by sending session logs (start, updates, stop)
+to FreeRADIUS via UDP port 1813. These logs are stored in the database for tracking usage. If a user exceeds their time or data limit, MikroTik automatically disconnects them.
+Meanwhile, the admin uses RadiusDesk or a custom React-based panel to generate vouchers, manage subscriptions, monitor session logs, and even trigger disconnections if needed.
