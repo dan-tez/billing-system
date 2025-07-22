@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Logging in...</title>
+  </head>
+  <body>
+    <form id="loginForm" method="post">
+      <input type="hidden" name="username" />
+      <input type="hidden" name="password" />
+    </form>
+    <script>
+      // Auto-submit if username and password are in the URL query (optional)
+      const params = new URLSearchParams(window.location.search);
+      const username = params.get('username');
+      const password = params.get('password');
+      if (username && password) {
+        document.querySelector('input[name="username"]').value = username;
+        document.querySelector('input[name="password"]').value = password;
+        document.getElementById('loginForm').submit();
+      }
+    </script>
+  </body>
+</html>

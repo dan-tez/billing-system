@@ -1,0 +1,47 @@
+billing-system/
+│
+├── public/                # Static files (index.html, favicon, etc.)
+│
+├── src/                   # All your source code
+│   ├── assets/            # Images, icons, fonts, etc.
+│   │
+│   ├── components/        # Reusable UI components (buttons, forms, modals, tables)
+│   │   ├── common/        # Generic, reusable components (e.g., Input, Button)
+│   │   ├── layout/        # Layout components (Navbar, Sidebar, Footer)
+│   │   └── billing/       # Billing-specific components (InvoiceTable, VoucherForm)
+│   │
+│   ├── pages/             # Page-level components (mapped to routes)
+│   │   ├── Dashboard.jsx
+│   │   ├── Login.jsx
+│   │   ├── Signup.jsx
+│   │   ├── Billing.jsx
+│   │   ├── Vouchers.jsx
+│   │   ├── NotFound.jsx
+│   │   └── ...
+│   │
+│   ├── hooks/             # Custom React hooks (e.g., useAuth, useFetch)
+│   │
+│   ├── contexts/          # React Contexts (e.g., AuthContext, BillingContext)
+│   │
+│   ├── services/          # API calls (e.g., billingAPI.js, authAPI.js)
+│   │
+│   ├── utils/             # Utility functions/helpers (formatDate, validateVoucher)
+│   │
+│   ├── routes/            # App route definitions
+│   │   └── AppRoutes.jsx
+│   │
+│   ├── styles/            # Global styles or CSS modules
+│   │   ├── globals.css
+│   │   └── ...
+│   │
+│   ├── App.jsx            # Root component
+│   ├── main.jsx           # React entry point (if using Vite)
+│   └── index.js           # React entry point (if using CRA)
+│
+├── .env                   # Environment variables (API keys, backend URL)
+├── package.json
+├── README.md
+└── ...
+
+
+User connects WiFi → MikroTik Hotspot intercepts → redirects to your React captive portal → user pays or enters voucher → Flask validates → MikroTik uses FreeRADIUS → user is online.
